@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RoundMatch } from './db';
-import { categoryOf, formatSets, kindLabel, playedMatches, proposeNextGroups, roundProgress, roundStandings, unplayedGroups } from './league';
+import { categoryOf, formatSets, kindLabel, playedMatches, proposeNextGroups, roundProgress, roundStandings, slotDate, unplayedGroups } from './league';
 
 const match = (id: string, pair1: [string, string], pair2: [string, string], sets: [number, number][], estado: RoundMatch['estado'] = 'jugado'): RoundMatch => ({
   id,
@@ -85,3 +85,13 @@ describe('grupos no disputados', () => {
   });
 });
 
+
+describe('slotDate', () => {
+  it('sábado y domingo de la semana, y el martes siguiente al fin de semana', () => {
+    const day = (slot: string) => slotDate('2026-11-30', slot).toISOString().slice(0, 10);
+    expect(day('sab_manana')).toBe('2026-12-05');
+    expect(day('dom_tarde')).toBe('2026-12-06');
+    expect(day('mar_manana')).toBe('2026-12-08');
+    expect(day('mar_tarde')).toBe('2026-12-08');
+  });
+});

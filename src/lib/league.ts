@@ -83,7 +83,8 @@ export function currentWeek(weeks: readonly WeekData[]): WeekData | null {
 /** Fecha concreta de una franja: sábado o domingo de la semana que empieza el lunes `fechaInicio`. */
 export function slotDate(fechaInicio: string, slot: string): Date {
   const date = new Date(`${fechaInicio}T12:00:00`);
-  date.setDate(date.getDate() + (slot.startsWith('sab') ? 5 : 6));
+  // Sábado y domingo de esa semana; el martes, el de después del fin de semana.
+  date.setDate(date.getDate() + (slot.startsWith('sab') ? 5 : slot.startsWith('dom') ? 6 : 8));
   return date;
 }
 

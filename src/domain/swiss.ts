@@ -10,6 +10,8 @@ export const SLOTS = [
   { id: 'sab_tarde', label: 'Sábado tarde' },
   { id: 'dom_manana', label: 'Domingo mañana' },
   { id: 'dom_tarde', label: 'Domingo tarde' },
+  { id: 'mar_manana', label: 'Martes mañana' },
+  { id: 'mar_tarde', label: 'Martes tarde' },
 ] as const;
 
 export type SlotId = (typeof SLOTS)[number]['id'];

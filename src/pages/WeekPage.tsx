@@ -66,8 +66,9 @@ export function WeekPage({ league, isAdmin, navigate }: Props) {
 function weekSubtitle(data: WeekData): string {
   const sat = slotDate(data.week.fecha_inicio, 'sab_manana').toLocaleDateString('es', { day: 'numeric', month: 'short' });
   const sun = slotDate(data.week.fecha_inicio, 'dom_manana').toLocaleDateString('es', { day: 'numeric', month: 'short' });
+  const tue = slotDate(data.week.fecha_inicio, 'mar_manana').toLocaleDateString('es', { day: 'numeric', month: 'short' });
   const state = data.week.estado === 'abierta' ? 'inscripción abierta' : 'partidos publicados';
-  return `Semana ${data.week.numero} · ${sat} y ${sun} · ${state}`;
+  return `Semana ${data.week.numero} · ${sat}, ${sun} y ${tue} · ${state}`;
 }
 
 const STORAGE_PLAYER = 'ligamatilda.jugador';

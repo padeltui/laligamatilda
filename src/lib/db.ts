@@ -29,7 +29,7 @@ export interface Round {
 export interface RoundMatch extends ScheduledMatch {
   id: string;
   estado: MatchState;
-  /** Franja de la liga suiza (sab_manana…); null en los partidos de vuelta. */
+  /** Franja de la liga suiza (sab_manana, dom_tarde, mar_manana…); null en los partidos de vuelta. */
   slot: string | null;
   sets: SetScore[];
   /** Última modificación (al guardar un resultado se actualiza). */
