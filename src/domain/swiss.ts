@@ -10,14 +10,18 @@ export const SLOTS = [
   { id: 'sab_tarde', label: 'Sábado tarde' },
   { id: 'dom_manana', label: 'Domingo mañana' },
   { id: 'dom_tarde', label: 'Domingo tarde' },
+] as const;
+
+/** Franjas que se usaron alguna semana suelta (p. ej. un martes festivo): no se ofrecen, pero se siguen nombrando bien. */
+const OCCASIONAL_SLOTS = [
   { id: 'mar_manana', label: 'Martes mañana' },
   { id: 'mar_tarde', label: 'Martes tarde' },
-] as const;
+];
 
 export type SlotId = (typeof SLOTS)[number]['id'];
 
 export function slotLabel(slot: string): string {
-  return SLOTS.find((s) => s.id === slot)?.label ?? slot;
+  return [...SLOTS, ...OCCASIONAL_SLOTS].find((s) => s.id === slot)?.label ?? slot;
 }
 
 export interface SwissInput {
